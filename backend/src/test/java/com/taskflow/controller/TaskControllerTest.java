@@ -7,11 +7,10 @@ import com.taskflow.service.TaskService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Disabled;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -35,7 +34,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  */
 @WebMvcTest(TaskController.class)
 @DisplayName("Checkpoint 3 – TaskController")
-@Disabled
 class TaskControllerTest {
 
     @Autowired
@@ -44,7 +42,7 @@ class TaskControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @MockitoBean
     private TaskService taskService;
 
     private Task sampleTask;
@@ -90,7 +88,6 @@ class TaskControllerTest {
     void getById_whenNotFound_returns404() throws Exception {
         when(taskService.getTaskById(99L)).thenThrow(new RuntimeException("Task not found"));
 
-        // Hint: in TaskController catch RuntimeException and return ResponseEntity.notFound()
         mockMvc.perform(get("/api/tasks/99"))
             .andExpect(status().isNotFound());
     }
