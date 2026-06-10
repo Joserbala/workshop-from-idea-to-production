@@ -6,7 +6,6 @@ import com.taskflow.repository.TaskRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -33,7 +32,6 @@ import static org.mockito.Mockito.*;
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Checkpoint 2 – TaskService")
-@Disabled
 class TaskServiceTest {
 
     @Mock
@@ -87,8 +85,6 @@ class TaskServiceTest {
     void getTaskById_whenNotFound_throwsException() {
         when(taskRepository.findById(99L)).thenReturn(Optional.empty());
 
-        // Hint: throw a RuntimeException (e.g. new RuntimeException("Task not found"))
-        //       or a custom NotFoundException from your service implementation.
         assertThatThrownBy(() -> taskService.getTaskById(99L))
             .isInstanceOf(RuntimeException.class);
     }
