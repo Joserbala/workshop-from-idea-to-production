@@ -2,8 +2,10 @@ package com.taskflow.controller;
 
 import com.taskflow.model.Task;
 import com.taskflow.service.TaskService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriBuilder;
 
 import java.util.List;
 
@@ -62,7 +64,7 @@ public class TaskController {
 
     @PostMapping
     public ResponseEntity<Task> createTask(@RequestBody Task task) {
-		return ResponseEntity.status(201).body(taskService.createTask(task));
+		return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(task));
     }
 
     @PutMapping("/{id}")
